@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+\newcommand{\circled}[1]{\textcircled{\small #1}}
+
+\title{Optimization for AI - Final Project, Fall 2026 \\[5pt] \large EM Algorithm}
+\author{David Johnson}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Question 1 - Deriving EM}
+Given:
+\[
+\mathcal{L}(\alpha,\beta)
+=-\sum_{\ell=1}^{L}\log\left(
+\sum_{j=1}^{M}\alpha_j\frac{k}{\beta_j}
+(x_\ell)^{k-1}e^{-\frac{1}{\beta_j}(x_\ell)^k}
+\right)
+\]
+
+\circled{1}\quad For sake of notation switch $k$ to $c$.
+\[
+\boxed{
+\mathcal{L}(\alpha,\beta)
+=-\sum_{\ell=1}^{L}\log\left(
+\sum_{j=1}^{M}\alpha_j\frac{c}{\beta_j}
+(x_\ell)^{c-1}e^{-\frac{1}{\beta_j}(x_\ell)^c}
+\right)
+}
+\]
+
+\circled{2}\quad We introduce $\lambda_{j\ell}^{k}$:
+\[
+\mathcal{L}(\alpha,\beta)
+=-\sum_{\ell=1}^{L}\log\left(
+\sum_{j=1}^{M}\lambda_{j\ell}^{k}
+\frac{\alpha_j\overbrace{p_j(x_\ell\mid\beta_j)}^{\substack{\text{As defined above in problem}\\\text{statement.}}}}
+{\lambda_{j\ell}^{k}}
+\right)
+\]
+
+\circled{3}\quad By Jensen's:
+\qquad $\left(\text{we know }\sum_j\lambda_{j\ell}=1\ \forall\,\ell,
+\ \lambda_{j\ell}\geq 0\right)$
+\[
+\mathcal{L}(\alpha,\beta)\leq f^k(\alpha,\beta)
+=-\sum_{\ell=1}^{L}\sum_{j=1}^{M}\lambda_{j\ell}^{k}
+\log\left(\frac{\alpha_j p_j(x_\ell\mid\beta_j)}{\lambda_{j\ell}^{k}}\right)
+\]
+
+Expanding $\log(\cdots)$
+\[
+\log(\alpha_j)+\log\left(\frac{c}{\beta_j}\right)
+-\frac{1}{\beta_j}x_\ell^c
+\]
+\begin{center}
+no $\alpha,\beta$ dependence.
+\end{center}
+
+\newpage
+
+\[
+\widehat{f}^{k}(\alpha,\beta)
+=-\sum_{\ell=1}^{L}\sum_{j=1}^{M}\lambda_{j\ell}^{k}
+\left[\log\alpha_j-\log\beta_j-\frac{x_\ell^c}{\beta_j}\right]
+\]
+
+Going back to before terms were dropped, we choose $\lambda_{j\ell}^{k}$ such that
+\[
+\boxed{f^k(\alpha^k,\beta^k)=f(\alpha^k,\beta^k)}
+\]
+
+which requires, because Jensen's inequality is tight for equal arguments
+\[
+\lambda_{j\ell}^{k}
+=\frac{\alpha_j^k p_j(x_\ell\mid\beta_j^k)}
+{\displaystyle\sum_{i=1}^{M}\alpha_i^k p_j(x_\ell\mid\beta_i^k)}
+\]
+
+Expanding for our $p_i,p_j$, we get the \textbf{E step of the EM algorith}:
+\[
+\boxed{
+\lambda_{j\ell}^{k}
+=\frac{
+\alpha_j^k\dfrac{c}{\beta_j^k}(x_\ell)^{c-1}
+e^{-\frac{1}{\beta_j^k}(x_\ell)^c}
+}{
+\displaystyle\sum_{i=1}^{M}\alpha_i^k\dfrac{c}{\beta_i^k}
+(x_\ell)^{c-1}e^{-\frac{1}{\beta_j}(x_\ell)^c}
+}
+=
+\frac{
+\alpha_j^k\dfrac{e^{-\frac{1}{\beta_j^k}}}{\beta_j^k}
+}{
+\displaystyle\sum_{i=1}^{M}\alpha_i^k
+\dfrac{e^{-\frac{1}{\beta_j^k}}}{\beta_i^k}
+}
+}
+\]
+
+\end{document}
