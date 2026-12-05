@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[letterpaper,margin=0.7in]{geometry}
 \usepackage{amsmath,amssymb}
+\usepackage{graphicx}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{1em}
@@ -82,7 +83,7 @@ which requires, because Jensen's inequality is tight for equal arguments
 {\displaystyle\sum_{i=1}^{M}\alpha_i^k p_j(x_\ell\mid\beta_i^k)}
 \]
 
-Expanding for our $p_i,p_j$, we get the \textbf{E step of the EM algorith}:
+Expanding for our $p_i,p_j$, we get the \textbf{E step of the EM algorithm}:
 \[
 \boxed{
 \lambda_{j\ell}^{k}
@@ -102,5 +103,105 @@ e^{-\frac{1}{\beta_j^k}(x_\ell)^c}
 }
 }
 \]
+
+\newpage
+
+Now the $\lambda_{j\ell}^{k}$ is defined, we can do the \textbf{M part}.
+
+We minimize
+\[
+\widehat{f}^{k}(\alpha,\beta)
+=-\underbrace{\sum_{\ell=1}^{L}\sum_{j=1}^{M}
+\lambda_{j\ell}^{k}\log\alpha_j}
++\sum_{\ell=1}^{L}\sum_{j=1}^{M}\lambda_{j\ell}^{k}
+\left(\log\beta_j+\frac{x_\ell^c}{\beta_j}\right)
+\]
+
+These are seperable b/c the first term is only dependent on $\alpha$ and the second only on $\beta$.
+
+The $\alpha$ part:
+\[
+\min_{\alpha}\; -\sum_{\ell=1}^{L}\sum_{j=1}^{M}
+\lambda_{j\ell}^{k}\log\alpha_j
+\qquad\text{st}\quad
+\begin{gathered}
+\sum_{j=1}^{M}\alpha_j=1\\
+\alpha_j\geq 0\quad\forall\,j
+\end{gathered}
+\]
+
+Using lagrange multiplier $\bar\lambda$,
+\[
+\text{\pounds}=-\sum_{\ell=1}^{L}\sum_{j=1}^{M}
+\lambda_{j\ell}^{k}\log\alpha_j
++\bar\lambda\left(\sum_{j=1}^{M}\alpha_j-1\right)
+\]
+\[
+\frac{\partial\text{\pounds}}{\partial\alpha_j}
+=-\frac{1}{\alpha_j}\sum_{\ell=1}^{L}\lambda_{j\ell}^{k}
++\bar\lambda=0
+\]
+
+so
+\[
+\alpha_j=\frac{1}{\bar\lambda}\sum_{\ell=1}^{L}\lambda_{j\ell}^{k}
+\]
+And normalization gives
+\[
+\bar\lambda=L,\text{ so}
+\]
+\[
+\boxed{\alpha_j^{k+1}=\frac{1}{L}\sum_{\ell=1}^{L}\lambda_{\ell j}^{k}}
+\]
+
+\newpage
+
+Now for the $\beta$ part:
+\[
+\min_{\beta>0}\;\sum_{\ell=1}^{L}\sum_{j=1}^{M}
+\lambda_{j\ell}^{k}\left(\log\beta_j+\frac{x_\ell^c}{\beta_j}\right)
+\qquad\ddagger
+\]
+
+which is the same as $M$ seperable problems
+\[
+\min_{\beta_j>0}\;\underbrace{\sum_{\ell=1}^{L}\lambda_{j\ell}^{k}
+\left(\log\beta_j+\frac{x_\ell^c}{\beta_j}\right)}
+\]
+
+now differentiate and multiply by $\beta_j^2$ to get
+\[
+\sum_{\ell=1}^{L}\lambda_{j\ell}^{k}\left(\beta_j-x_\ell^c\right)=0
+\qquad\ast
+\]
+
+distribute $\sum$ and solve
+\[
+\boxed{\beta_j^{k+1}
+=\frac{\displaystyle\sum_{\ell=1}^{L}\lambda_{j\ell}^{k}x_\ell^c}
+{\displaystyle\sum_{\ell=1}^{L}\lambda_{j\ell}^{k}}}
+\]
+
+And $\ast$ switches from always negative to always positive sign,
+so we know this is a min, despite $\ddagger$ not being convex.
+
+
+\section{Question 2 - Visualizing the Data}
+
+As Figure~\ref{fig:histogram} shows, there are two visible peaks in the distribution. The first is around \$3,000 a month, the second is around \$16,000 a month.
+
+Under our model that the distribution of earnings is the sum of one or more Weibull distributions, the data must be coming from a mixture of distributions. This is because Weibull distributions are unimodal, but we see two distinct peaks.
+
+There is also a shoulder around \$6500 a month that makes me think there could be at least a third distribution in the mix, if not more.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../figures/histogram.png}
+    \caption{\textbf{Histogram of Earnings.}}
+    \label{fig:histogram}
+\end{figure}
+
+\section{Question 3 - Implement of the EM algorithm \& component analysis}
+
 
 \end{document}
