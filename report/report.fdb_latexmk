@@ -1,10 +1,10 @@
 # Fdb version 4
-["pdflatex"] 1796519086.82657 "/Users/david/Desktop/HWS/OptAI/final_project/report/report.tex" "report.pdf" "report" 1796519088.96101 0
+["pdflatex"] 1796519711.47945 "/Users/david/Desktop/HWS/OptAI/final_project/report/report.tex" "report.pdf" "report" 1796519713.6479 0
   "../figures/comparison_m6.png" 1796517952.06514 24565 1763c90fef1c6ee8b63b1b4b2276ed2f ""
   "../figures/comparison_m7.png" 1796517959.06321 24592 c7c14bbeaf32184a8bcb42473b6f67da ""
   "../figures/histogram.png" 1796502199.16651 15169 575e92529505944efa8bd415e1225587 ""
   "../figures/vnll_diff_ms.png" 1796512394.32548 21492 7ad430b457eaf4f752a3030ccc0d988b ""
-  "/Users/david/Desktop/HWS/OptAI/final_project/report/report.tex" 1796519086.59611 18528 d647bbc4341c61e1a56ab235e15ac843 ""
+  "/Users/david/Desktop/HWS/OptAI/final_project/report/report.tex" 1796519711.27088 18563 5ec42304800d22959548030666dea57e ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -203,9 +203,9 @@
   "_minted/C6C1C85FE5272EE559ECD2B2083C76E7.highlight.minted" 1796516920.39943 753 6c4b33b8de8992ac532ecc6073be2f78 ""
   "_minted/_E98D2F001DA5678B39482EFBDF5770DC.index.minted" 1796518026.64428 557 bc1cdb59d4ea4afc3fe07bc4bb35c738 ""
   "_minted/solarized-light.style.minted" 1796513290.31901 7159 615744038284226c06e3901abfdc38a0 ""
-  "report.aux" 1796519088.8598 4109 abc4013786ac946f992b3e86529fdf30 "pdflatex"
-  "report.out" 1796519088.8606 2113 0ae050c9059b8bd676d89093a51989c7 "pdflatex"
-  "report.tex" 1796519086.59611 18528 d647bbc4341c61e1a56ab235e15ac843 ""
+  "report.aux" 1796519713.54252 4109 abc4013786ac946f992b3e86529fdf30 "pdflatex"
+  "report.out" 1796519713.5433 2113 0ae050c9059b8bd676d89093a51989c7 "pdflatex"
+  "report.tex" 1796519711.27088 18563 5ec42304800d22959548030666dea57e ""
   (generated)
   "report.aux"
   "report.log"
