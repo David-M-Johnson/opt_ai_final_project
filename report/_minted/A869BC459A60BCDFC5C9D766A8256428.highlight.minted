@@ -1,0 +1,21 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{n}{results} \PYG{o}{=} \PYG{p}{[]}
+\PYG{n}{alphas} \PYG{o}{=} \PYG{p}{[]}
+\PYG{n}{betas} \PYG{o}{=} \PYG{p}{[]}
+
+\PYG{k}{for} \PYG{n}{m} \PYG{o+ow}{in} \PYG{n}{m\PYGZus{}set}\PYG{p}{:}
+    \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}running iteration }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{m}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+    \PYG{n}{alpha\PYGZus{}sol}\PYG{p}{,} \PYG{n}{beta\PYGZus{}sol} \PYG{o}{=} \PYG{k+kt}{EM}\PYG{p}{(}\PYG{n}{train}\PYG{p}{,} \PYG{n}{m}\PYG{p}{)}
+    \PYG{n}{val\PYGZus{}nll} \PYG{o}{=} \PYG{k+kt}{neg\PYGZus{}log\PYGZus{}likelihood}\PYG{p}{(}\PYG{n}{alpha\PYGZus{}sol}\PYG{p}{,} \PYG{n}{beta\PYGZus{}sol}\PYG{p}{,} \PYG{n}{validation}\PYG{p}{)}
+
+    \PYG{n}{alphas}\PYG{o}{.}\PYG{k+kt}{append}\PYG{p}{(}\PYG{n}{alpha\PYGZus{}sol}\PYG{p}{)}
+    \PYG{n}{betas}\PYG{o}{.}\PYG{k+kt}{append}\PYG{p}{(}\PYG{n}{beta\PYGZus{}sol}\PYG{p}{)}
+    \PYG{n}{results}\PYG{o}{.}\PYG{k+kt}{append}\PYG{p}{(}\PYG{n}{val\PYGZus{}nll}\PYG{p}{)}
+
+\PYG{k}{for} \PYG{n}{i} \PYG{o+ow}{in} \PYG{n+nb}{range}\PYG{p}{(}\PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{m\PYGZus{}set}\PYG{p}{)):}
+    \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}m = }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{m\PYGZus{}set}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{: Validation NLL = }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{results}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]}\PYG{l+s+si}{:}\PYG{l+s+s2}{.2f}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+    \PYG{k}{if} \PYG{n}{i} \PYG{o}{\PYGZgt{}} \PYG{l+m+mi}{0}\PYG{p}{:}
+        \PYG{n}{diff} \PYG{o}{=} \PYG{n}{results}\PYG{p}{[}\PYG{n}{i}\PYG{o}{\PYGZhy{}}\PYG{l+m+mi}{1}\PYG{p}{]} \PYG{o}{\PYGZhy{}} \PYG{n}{results}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]}
+        \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Improvement: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{diff}\PYG{l+s+si}{:}\PYG{l+s+s2}{.2f}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\end{MintedVerbatim}

@@ -1,0 +1,7 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{n}{c} \PYG{o}{=} \PYG{l+m+mi}{5} \PYG{c+c1}{\PYGZsh{} k in problem statement}
+\PYG{n}{train} \PYG{o}{=} \PYG{n}{x}\PYG{p}{[:}\PYG{l+m+mi}{30001}\PYG{p}{]} \PYG{c+c1}{\PYGZsh{} roughly 60\PYGZpc{} of data}
+\PYG{n}{validation} \PYG{o}{=} \PYG{n}{x}\PYG{p}{[}\PYG{l+m+mi}{30001}\PYG{p}{:]} \PYG{c+c1}{\PYGZsh{} roughly 40\PYGZpc{} of data}
+
+\PYG{n}{m\PYGZus{}set} \PYG{o}{=} \PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{l+m+mi}{3}\PYG{p}{,}\PYG{l+m+mi}{4}\PYG{p}{,}\PYG{l+m+mi}{5}\PYG{p}{,}\PYG{l+m+mi}{6}\PYG{p}{,}\PYG{l+m+mi}{7}\PYG{p}{,}\PYG{l+m+mi}{8}\PYG{p}{,}\PYG{l+m+mi}{9}\PYG{p}{,}\PYG{l+m+mi}{10}\PYG{p}{]} \PYG{c+c1}{\PYGZsh{} what m vals we are testing}
+\end{MintedVerbatim}

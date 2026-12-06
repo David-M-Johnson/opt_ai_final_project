@@ -1,0 +1,27 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{EM}\PYG{p}{(}\PYG{n}{data}\PYG{p}{,} \PYG{n}{m}\PYG{p}{):}
+    \PYG{c+c1}{\PYGZsh{} input: data (test or train); m parameter}
+    \PYG{c+c1}{\PYGZsh{} output: trained alpha, beta}
+
+    \PYG{n}{alpha} \PYG{o}{=} \PYG{p}{[}\PYG{l+m+mi}{1}\PYG{o}{/}\PYG{n}{m}\PYG{p}{]} \PYG{o}{*} \PYG{n}{m}
+    \PYG{n}{beta} \PYG{o}{=} \PYG{k+kp}{np}\PYG{o}{.}\PYG{k+kp}{random}\PYG{o}{.}\PYG{k+kt}{choice}\PYG{p}{(}\PYG{n}{data}\PYG{p}{,} \PYG{n}{size}\PYG{o}{=}\PYG{n}{m}\PYG{p}{,} \PYG{n}{replace}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}\PYG{o}{**}\PYG{n}{c}
+
+    \PYG{n}{tol} \PYG{o}{=} \PYG{l+m+mf}{1e\PYGZhy{}7}
+    \PYG{n}{max\PYGZus{}iter} \PYG{o}{=} \PYG{l+m+mi}{1000}
+
+    \PYG{n}{prev\PYGZus{}nll} \PYG{o}{=} \PYG{k+kt}{neg\PYGZus{}log\PYGZus{}likelihood}\PYG{p}{(}\PYG{n}{alpha}\PYG{p}{,} \PYG{n}{beta}\PYG{p}{,} \PYG{n}{data}\PYG{p}{)}
+
+    \PYG{k}{for} \PYG{n}{k} \PYG{o+ow}{in} \PYG{n+nb}{range}\PYG{p}{(}\PYG{n}{max\PYGZus{}iter}\PYG{p}{):}
+        \PYG{n}{lam} \PYG{o}{=} \PYG{k+kt}{E\PYGZus{}step}\PYG{p}{(}\PYG{n}{alpha}\PYG{p}{,} \PYG{n}{beta}\PYG{p}{,} \PYG{n}{data}\PYG{p}{)}
+        \PYG{n}{alpha}\PYG{p}{,} \PYG{n}{beta} \PYG{o}{=} \PYG{k+kt}{M\PYGZus{}step}\PYG{p}{(}\PYG{n}{lam}\PYG{p}{,} \PYG{n}{data}\PYG{p}{)}
+
+        \PYG{n}{new\PYGZus{}nll} \PYG{o}{=} \PYG{k+kt}{neg\PYGZus{}log\PYGZus{}likelihood}\PYG{p}{(}\PYG{n}{alpha}\PYG{p}{,} \PYG{n}{beta}\PYG{p}{,} \PYG{n}{data}\PYG{p}{)}
+
+        \PYG{k}{if} \PYG{n+nb}{abs}\PYG{p}{(}\PYG{n}{new\PYGZus{}nll} \PYG{o}{\PYGZhy{}} \PYG{n}{prev\PYGZus{}nll}\PYG{p}{)} \PYG{o}{/} \PYG{p}{(}\PYG{l+m+mi}{1} \PYG{o}{+} \PYG{n+nb}{abs}\PYG{p}{(}\PYG{n}{prev\PYGZus{}nll}\PYG{p}{))} \PYG{o}{\PYGZlt{}} \PYG{n}{tol}\PYG{p}{:}
+            \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}reach tolerance at iteration }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{k}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+            \PYG{k}{break}
+
+        \PYG{n}{prev\PYGZus{}nll} \PYG{o}{=} \PYG{n}{new\PYGZus{}nll}
+
+    \PYG{k}{return} \PYG{n}{alpha}\PYG{p}{,} \PYG{n}{beta}
+\end{MintedVerbatim}
