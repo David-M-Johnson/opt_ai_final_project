@@ -143,11 +143,11 @@ Given:
 
 Expanding $\log(\cdots)$
 \[
-\log(\alpha_j)+\log\left(\frac{c}{\beta_j}\right)
+\log(\alpha_j)-\log(\beta_j)
 -\frac{1}{\beta_j}x_\ell^c
 \]
 \begin{center}
-no $\alpha,\beta$ dependence.
+dropping terms with no $\alpha,\beta$ dependence.
 \end{center} We can drop constants to get
 
 
@@ -514,14 +514,14 @@ for i in range(len(m_set)):
 
 I tested various numbers of jobs / mixture components: $m = 1, \dots, 10$. The valuation set negative
 log-likelihood is graphed in Figure~\ref{fig:vnll-different-ms} for various $m$.
-Improvements are greatest for the first few additional components, but progress than slows.
+Improvements are greatest for the first few additional components, but progress then slows down. This makes intuitive sense.
 
 $m=7$ gave the smallest negative log-likelihood value. I found it helpful, however, to look at just how
-much it continued to decrease between successive $m$ so I could locate the plateau.
+much the metric continued to decrease between successive $m$ so I could locate the plateau.
 
 This is what Table~\ref{tab:validation-nll} shows. Going from $m = 5$ to $m = 6$ decreases the negative
 log-likelihood by $76.11$, whereas going from $m=6$ to $m=7$ only decreases it by $0.47$. Therefore, I believe
-the data was originally drawn from a mixture of $m = 6$ Weibull distributions.
+the data resembles a mixture of $m = 6$ Weibull distributions.
 
 \begin{table}[H]
     \centering
@@ -542,25 +542,56 @@ the data was originally drawn from a mixture of $m = 6$ Weibull distributions.
 \end{table}
 
 Table~\ref{tab:parameters-m6} shows the parameters $\alpha$ and $\beta$ for $m=6$. The
-mixutre is, with Table~\ref{tab:parameters-m6} parameters and $k=5$, given by
+mixture is, with Table~\ref{tab:parameters-m6} parameters and $c=5$, given by
 
 \[
-f(x) = \sum_{j=1}^{6} \alpha_j \frac{k}{\beta_j}
-x^{k-1} e^{-\frac{x^k}{\beta_j}}
+f(x) = \sum_{j=1}^{6} \alpha_j \frac{c}{\beta_j}
+x^{c-1} e^{-\frac{x^c}{\beta_j}}
 .\]
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{../figures/comparison.png}
-    \caption{Comparison of the fitted mixture distribution and the earnings data.}
-    \label{fig:comparison}
+    \includegraphics[width=0.8\textwidth]{../figures/comparison_m6.png}
+    \caption{Comparison of the $m=6$ fitted mixture distribution and the earnings data.}
+    \label{fig:comparison6}
 \end{figure}
 
-This distribution, graphed over the original data, is showing in Figure~\ref{fig:comparison}. It matches quite well.
+This $m=6$ mixture is graphed over the original data in
+Figure~\ref{fig:comparison6}. It matches very well, including capturing
+the two main peaks and the shoulder that I mentioned earlier.
+
+Again, using the assignment's criteria of the lowest validation negative log-likelihood, the best model is $m=7$.
+I graph this in Figure~\ref{fig:comparison7}, and the parameters are in Table~\ref{tab:parameters-m7}. This also looks, as expected, quite good, similar to $m=6$.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c r c}
+        \toprule
+        $j$ & $\alpha_j$ & $\beta_j$ \\
+        \midrule
+        1 & 0.08731081 & $2.93088213 \times 10^{16}$ \\
+        2 & 0.13873244 & $9.44186827 \times 10^{18}$ \\
+        3 & 0.09903013 & $1.04712044 \times 10^{21}$ \\
+        4 & 0.24459312 & $8.07872647 \times 10^{17}$ \\
+        5 & 0.08581445 & $3.46030508 \times 10^{19}$ \\
+        6 & 0.06584778 & $2.57099986 \times 10^{18}$ \\
+        7 & 0.27867127 & $2.20091587 \times 10^{17}$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Estimated mixture parameters for $m = 7$.}
+    \label{tab:parameters-m7}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../figures/comparison_m7.png}
+    \caption{Comparison of the $m=7$ fitted mixture distribution and the earnings data.}
+    \label{fig:comparison7}
+\end{figure}
 
 \begin{minipage}{\linewidth}
 \subsubsection{Comparison Plotting Code}
-Used for Figure~\ref{fig:comparison}.
+Used for Figure~\ref{fig:comparison6} and Figure~\ref{fig:comparison7}.
 
 \begin{codebox}
 \begin{minted}{python}
@@ -568,30 +599,33 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 
-df = pd.read_csv("monthly_earnings.csv")
-x = df["earnings"].to_numpy()
+for k in [5,6]:
 
-alpha = alphas[5]
-beta = betas[5]
+    df = pd.read_csv("monthly_earnings.csv")
+    x = df["earnings"].to_numpy()
 
-x_plot = np.linspace(0, max(x), 1000)
-density = np.zeros(len(x_plot))
+    alpha = alphas[k]
+    beta = betas[k]
 
-for j in range(6):
-    density += (
-        alpha[j] * c / beta[j] * x_plot**(c-1)
-        * np.exp(-x_plot**c / beta[j])
-    )
+    x_plot = np.linspace(0, max(x), 1000)
+    density = np.zeros(len(x_plot))
 
-plt.hist(x, bins=100, edgecolor="black", density=True)
-plt.plot(x_plot, density, color="red", linewidth=2)
+    for j in range(k+1):
+        density += (
+            alpha[j] * c / beta[j] * x_plot**(c-1)
+            * np.exp(-x_plot**c / beta[j])
+        )
 
-plt.xlabel("Monthly Earnings in Dollars")
-plt.ylabel("Probability Density")
-plt.show()
+    plt.hist(x, bins=100, edgecolor="black", density=True)
+    plt.plot(x_plot, density, color="red", linewidth=2)
+
+    plt.xlabel("Monthly Earnings in Dollars")
+    plt.ylabel("Probability Density")
+    plt.show()
 \end{minted}
 \end{codebox}
 \end{minipage}
+
 
 \end{document}
 
